@@ -1,5 +1,5 @@
 // সংস্করণ বদলালে নতুন ফাইল আসে; ছবি আলাদা ভান্ডারে থাকে
-const V = 'core-a028ddd5', CORE = ["./", "index.html", "manifest.webmanifest", "icons/192.png", "app.js", "db.js", "ingredients.js", "ingredients2.js", "photos.js", "pwa.js", "recipes.js", "recipes2.js", "recipes3.js", "rphotos.js", "rules.js", "fonts/hs400.woff2", "fonts/hs600.woff2", "fonts/ns700.woff2", "fonts/num400.woff2", "fonts/num600.woff2"];
+const V = 'core-e53e7c0b', CORE = ["./", "index.html", "manifest.webmanifest", "icons/192.png", "app.js", "db.js", "ingredients.js", "ingredients2.js", "nutrition.js", "photos.js", "pwa.js", "recipes.js", "recipes2.js", "recipes3.js", "rphotos.js", "rules.js", "fonts/hs400.woff2", "fonts/hs600.woff2", "fonts/ns700.woff2", "fonts/num400.woff2", "fonts/num600.woff2"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('core-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

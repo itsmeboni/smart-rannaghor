@@ -11,6 +11,7 @@
 | ফাইল | কাজ |
 |---|---|
 | `ingredients.js`, `ingredients2.js` | উপকরণ |
+| `nutrition.js` | পুষ্টিমান (Food Composition Table for Bangladesh, INFS, ঢাকা বিশ্ববিদ্যালয়, ২০১৩) |
 | `recipes.js`, `recipes2.js`, `recipes3.js` | রেসিপি |
 | `photos.js`, `rphotos.js` | ছবির তালিকা ও স্বীকৃতি |
 | `app.js`, `index.html` | অ্যাপ ও নকশা |
@@ -19,7 +20,7 @@
 ## বাকি কাজ
 
 - ১১৭টি উপকরণ ও ৪১৩টি রান্নার ছবি
-- ২৪৭টি উপকরণের পুষ্টিমান যাচাই
+- ১৪৭টি উপকরণের পুষ্টিমান
 - রেসিপি রেঁধে পরীক্ষা
 
 ছবির লাইসেন্স: [CREDITS.md](CREDITS.md)
