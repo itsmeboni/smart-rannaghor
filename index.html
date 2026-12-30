@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png"><meta name="theme-color" content="#083327">
+<title>স্মার্ট রান্নাঘর</title>
+<meta name="claude:search" content="A Bangla kitchen app for Bangladesh. Pick the ingredients you have at home from a tile grid, see which Bangladeshi recipes you can cook and what is missing, follow step by step cooking with timers, keep kitchen stock and a shopping list. Emerald, cream and gold look with day and night modes.">
+<style>
+@font-face{font-family:Num;src:url(fonts/num400.woff2);font-weight:400;unicode-range:U+09E6-09EF}
+@font-face{font-family:Num;src:url(fonts/num600.woff2);font-weight:600 700;unicode-range:U+09E6-09EF}
+@font-face{font-family:Hind;src:url(fonts/hs400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Hind;src:url(fonts/hs600.woff2);font-weight:600 700;font-display:swap}
+@font-face{font-family:Serif;src:url(fonts/ns700.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--em:#0b4434;--em2:#083327;--gold:#d2a94e;--bg:light-dark(#fbf6e9,#061f18);--card:light-dark(#fffdf7,#0d3328);--ink:light-dark(#14291f,#f5edd8);--soft:light-dark(#55665b,#b4c4b6);--line:light-dark(#e6dcc3,#1d4b3c);--ok:light-dark(#16784d,#5fd39c);--bad:light-dark(#a8402c,#ff9d86);--act:light-dark(#0b4434,#d2a94e);--actink:light-dark(#fffdf7,#08281f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Num,Hind,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Num,Serif,Hind,serif;line-height:1.3;margin:0;text-wrap:balance}h2{font-size:25px}h3{font-size:19px}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+input{font-size:17px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding:0 16px}.soft{color:var(--soft)}.btn{background:var(--act);color:var(--actink);border-radius:14px;padding:8px 18px;font-weight:600}.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+section[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--em2);color:#fbf3dd}header .w{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:10px}
+header b{font:700 22px/1.3 Serif}header button{border:1px solid #ffffff40;border-radius:12px;padding:4px 14px}
+</style>
+<header><div class="w"><b>স্মার্ট রান্নাঘর</b><button id="theme"></button></div></header>
+<main>
+<style>
+.hero{background:var(--em);color:#fbf3dd;overflow:hidden}.hero .w{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding-block:34px}
+.hero h1{font-size:clamp(31px,5vw,50px)}.hero p{color:#dfe6d2;margin:12px 0 18px;max-width:46ch}.hero .btn{background:var(--gold);color:#08281f}
+.hero svg{width:100%;max-height:430px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips button{border:1px solid #ffffff45;border-radius:99px;padding:3px 15px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-block:22px 26px;gap:8px}.hero svg{max-height:230px;order:-1}}
+.blk{padding:28px 0 6px}.blk>.row{margin-bottom:14px}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.recs>.rec{content-visibility:auto;contain-intrinsic-size:auto 240px}.rec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0;text-align:start;overflow:hidden;box-shadow:0 8px 22px #0000001c;display:flex;flex-direction:column}
+.rec .top{background:var(--em);color:#fbf3dd;padding:20px 18px 16px;width:100%;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:3px solid var(--gold)}.rec .top small{color:#d7dfc9;font-size:14px}
+.rec img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rec .in{padding:12px 18px 16px;width:100%}.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 8px}.bar i{display:block;height:100%;background:var(--ok)}
+.miss{color:var(--bad)}.have{color:var(--ok)}.in p{font-size:15.5px}
+</style>
+<section id="p-home">
+<div class="hero"><div class="w"><div><h1 id="seasonT"></h1><p id="seasonP"></p><button class="btn" data-go="ing">ঘরে কী আছে বেছে নিন</button><div class="chips" id="seasonC"></div></div>
+<svg viewBox="0 0 440 400" role="img" aria-label="কাঁসার থালায় ভাত, ডাল, শাক, মাছ ও ভর্তার আঁকা ছবি">
+<ellipse cx="222" cy="222" rx="196" ry="172" fill="#06261d"/><circle cx="220" cy="204" r="178" fill="#b88a32"/><circle cx="220" cy="202" r="170" fill="#d9b25c"/><circle cx="220" cy="202" r="154" fill="#c89d45"/><circle cx="220" cy="202" r="150" fill="#dcb865"/>
+<g id="rice"></g>
+<g stroke="#a87a28" stroke-width="5"><circle cx="126" cy="120" r="45" fill="#e2a526"/><circle cx="222" cy="86" r="45" fill="#2b6a35"/><circle cx="318" cy="122" r="45" fill="#a63320"/></g>
+<path d="M98 112q28-20 56 2M104 132q24 12 44-2" stroke="#f3c95b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="118" cy="122" r="5" fill="#a63320"/><path d="M132 118l14 8" stroke="#2b6a35" stroke-width="5" stroke-linecap="round"/>
+<g fill="#4c9450"><path d="M196 88q14-26 30-6-10 18-30 6zM224 100q8-24 28-10-6 20-28 10zM216 72q10-16 26-4-8 14-26 4z"/></g>
+<g fill="#e8d3a0"><path d="M292 118q4-22 24-20 18 2 16 20-18 12-40 0z"/><path d="M314 144q10-18 28-8 2 16-14 18-10 0-14-10z"/></g><circle cx="334" cy="106" r="5" fill="#4c9450"/>
+<g transform="translate(288 250) rotate(-28)"><path d="M-62 0q46-46 104-4 l26-20 q-6 24 0 46 l-26-20 q-58 40-104-2z" fill="#c9d3d0"/><path d="M-62 0q46-46 104-4-52-16-104 4z" fill="#6f8a8c"/><circle cx="-44" cy="-4" r="4" fill="#14291f"/><path d="M-26-16q8 16 0 32M-6-20q8 20 0 38M14-19q8 18 0 36" stroke="#8fa3a2" stroke-width="3" fill="none"/></g>
+<g transform="translate(104 262)"><path d="M0 0a30 30 0 0 1 52 -18z" fill="#dbe36a" stroke="#6f9a2b" stroke-width="5"/></g>
+<path d="M176 330q30-16 74 2" stroke="#3f8d3a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M250 332l12-7" stroke="#2b6a35" stroke-width="5" stroke-linecap="round"/>
+</svg></div></div>
+<div class="w"><div class="blk"><div class="row sp"><h2 id="sugT"></h2><button class="btn o" data-go="rec">সব রেসিপি</button></div><div class="recs" id="sug"></div></div>
+<div class="blk" id="prog"></div></div>
+</section>
+<style>
+.bar2{position:sticky;top:0;background:var(--bg);z-index:3;padding:14px 0 10px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.scroll button{flex:none;border:1px solid var(--line);border-radius:99px;padding:2px 17px;background:var(--card)}.scroll button[aria-pressed=true]{background:var(--act);color:var(--actink);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px 16px;margin:14px 0 30px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:18px 14px}}
+.it{position:relative;text-align:center}.cat{content-visibility:auto;contain-intrinsic-size:auto 1600px;padding:4px 10px;margin:0 -10px}.tile{display:block;width:100%;aspect-ratio:1/.86;border-radius:24px;overflow:hidden;padding:0;position:relative;box-shadow:0 8px 20px #00000026;background:var(--c);color:#fffaf0}
+.tile span{display:grid;place-items:center;height:100%;font:700 58px/1.4 Serif;transition:transform .35s;padding-bottom:18px}.tile img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.tile:hover>:first-child{transform:scale(1.07)}
+.tile small{position:absolute;inset:auto 0 0;background:#0000003d;font-size:13px;padding:2px}
+.it.on .tile{outline:4px solid var(--ok);outline-offset:2px}.tick{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;background:#16784d;border:2px solid #fff;display:none}.it.on .tick{display:block}.tick svg{display:block;margin:4px}
+.it .nm{width:100%;font-weight:600;font-size:18px;line-height:1.4;padding:8px 2px 0;min-height:44px}.it .nm small{display:block;font-weight:400;font-size:14.5px;color:var(--soft)}
+</style>
+<section id="p-ing" hidden><div class="w"><div class="bar2"><input id="q" type="search" placeholder="উপকরণের নাম খুঁজুন" aria-label="উপকরণ খুঁজুন"><div class="scroll" id="cats"></div></div><p class="soft">ঘরে যা আছে তার ঘরে চাপ দিন। বিস্তারিত জানতে নামে চাপ দিন।</p><div id="ingL"></div></div></section>
+<section id="p-rec" hidden><div class="w"><div class="bar2"><input id="rq" type="search" placeholder="রেসিপি বা উপকরণ দিয়ে খুঁজুন" aria-label="রেসিপি খুঁজুন"><div class="scroll" id="types"></div></div><div class="recs" id="recL" style="margin:14px 0"></div></div></section>
+<style>
+.li{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;border:1px solid var(--line);border-radius:12px;font-size:20px}.qty input{width:92px;text-align:center;padding:0 4px}
+.li.done b{text-decoration:line-through;color:var(--soft)}.chk{width:100%;text-align:start;display:flex;gap:12px;align-items:center}.chk::before{content:'';width:26px;height:26px;flex:none;border:2px solid var(--ok);border-radius:8px}.done .chk::before{background:var(--ok)}
+.cols{columns:2;column-gap:48px}.cols>*{break-inside:avoid}@media(max-width:760px){.cols{columns:1}}
+</style>
+<section id="p-kit" hidden><div class="w blk"><h2>আমার রান্নাঘর</h2><p class="soft" id="kitP"></p><div id="kitL" class="cols"></div></div></section>
+<section id="p-shop" hidden><div class="w blk"><h2>বাজারের তালিকা</h2><form id="addF" class="row" style="margin:14px 0;flex-wrap:nowrap"><input id="addI" placeholder="অন্য কিছু লিখে যোগ করুন" aria-label="তালিকায় যোগ করুন" maxlength="60"><button class="btn" style="flex:none">যোগ করুন</button></form><div id="shopL"></div></div></section>
+</main>
+<style>
+footer{background:var(--em2);color:#dfe6d2;margin-top:36px;padding:22px 0;font-size:15.5px}footer a{color:var(--gold)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:150px;padding:7px 2px 8px;font-size:14.5px;color:var(--soft);position:relative}nav svg{display:block;margin:0 auto 1px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--act);font-weight:600}nav i{font-style:normal;position:absolute;top:3px;inset-inline-start:calc(50% + 9px);background:var(--gold);color:#08281f;border-radius:9px;font-size:13px;line-height:18px;padding:0 6px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,100%);max-width:100%;max-height:92dvh;border-radius:26px;overflow:auto;overflow-x:hidden}dialog::backdrop{background:#04140fb8}@media(max-width:600px){dialog{margin:auto 0 0;border-radius:26px 26px 0 0}}
+.dh{background:var(--c,var(--em));color:#fffaf0;padding:24px 20px 18px}.dh h2{font-size:30px}.dh .x{float:inline-end;border:1px solid #ffffff66;border-radius:12px;padding:3px 14px;margin-inline-start:12px}.db{padding:18px 20px 26px;display:grid;gap:18px}.db h3{margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.facts b{display:block;font-size:20px}.facts span{color:var(--soft);font-size:15px}
+.need{display:grid;grid-template-columns:1fr auto;gap:0 12px;border-bottom:1px solid var(--line);padding:8px 0}.need small{grid-column:1/-1;font-size:15px}
+ol{margin:0;padding:0;list-style:none}ol li{padding:10px 0;border-bottom:1px solid var(--line)}ol small{color:var(--soft);font-size:15px}
+#cook{width:100%;height:100dvh;max-height:none;border-radius:0;margin:0;background:var(--em2);color:#fbf3dd}#cook .f{min-height:100dvh;display:flex;flex-direction:column;padding:16px 20px 22px;max-width:900px;margin:auto}#cook .btn{background:var(--gold);color:#08281f;min-height:56px;font-size:19px}#cook .btn.o{background:none;color:#fbf3dd;border-color:#ffffff55}
+#cook .t{font-size:clamp(23px,4.4vw,36px);line-height:1.55;margin:auto 0;padding:20px 0}#cook .clock{font:600 52px/1.2 Num,Hind}#cook .bar{background:#ffffff2e}#cook .bar i{background:var(--gold)}
+#tim{position:fixed;inset:auto 12px 92px auto;z-index:6;display:grid;gap:8px}#tim button,#toast{background:var(--gold);color:#08281f;border-radius:14px;padding:6px 16px;font-weight:600;box-shadow:0 6px 18px #0005}
+#toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:90%;z-index:9;background:#14291f;color:#fff;border:1px solid var(--gold)}
+</style>
+<footer><div class="w"><p>পুষ্টির হিসাব আনুমানিক। অ্যালার্জি বা অসুস্থতা থাকলে চিকিৎসকের পরামর্শ নিন।</p><p style="margin-top:8px">ডেভেলপার: বনি আমিন, মোবাইল <a href="tel:01981098303">০১৯৮১০৯৮৩০৩</a></p></div></footer>
+<nav id="nav"></nav><div id="tim"></div><div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog><dialog id="cook"></dialog>
+<script src="ingredients.js"></script><script src="ingredients2.js"></script><script src="db.js"></script><script src="photos.js"></script><script src="recipes.js"></script><script src="recipes2.js"></script><script src="recipes3.js"></script><script src="rules.js"></script><script src="rphotos.js"></script><script src="app.js"></script><script src="pwa.js"></script>
+</body></html>

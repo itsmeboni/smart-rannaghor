@@ -1,0 +1,29 @@
+{
+ "name": "স্মার্ট রান্নাঘর",
+ "short_name": "রান্নাঘর",
+ "lang": "bn",
+ "description": "ঘরে থাকা উপকরণ দিয়ে কী রান্না করা যায়, ধাপে ধাপে",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b4434",
+ "theme_color": "#083327",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
